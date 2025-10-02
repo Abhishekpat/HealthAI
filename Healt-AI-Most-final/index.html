@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="translated-ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthAI - Condition-Aware Health Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="AI-powered health platform for NGOs and patients with condition-aware recommendations">
+    
+    <!-- Google Translate CSS Override -->
+    <style>
+      .goog-te-banner-frame.skiptranslate { display: none !important; }
+      .goog-te-banner-frame { display: none !important; }
+      .goog-te-ftab { display: none !important; }
+      .goog-te-balloon-frame { display: none !important; }
+      iframe[src*="translate.google.com"] { display: none !important; }
+      body > .skiptranslate { display: none !important; }
+      body > iframe[name="goog-te-banner-frame"] { display: none !important; }
+      body { top: 0px !important; }
+      .goog-te-combo { display: none !important; }
+      #google_translate_element { display: none !important; }
+      .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
+      .goog-te-spinner-pos { display: none !important; }
+      [dir="rtl"] { text-align: right; }
+      [dir="rtl"] .flex { flex-direction: row-reverse; }
+      :lang(ar) { font-family: 'Noto Sans Arabic', 'Poppins', sans-serif; }
+      :lang(zh) { font-family: 'Noto Sans SC', 'Poppins', sans-serif; }
+      :lang(ja) { font-family: 'Noto Sans JP', 'Poppins', sans-serif; }
+      :lang(ko) { font-family: 'Noto Sans KR', 'Poppins', sans-serif; }
+      :lang(hi) { font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+      :lang(am) { font-family: 'Noto Sans Ethiopic', 'Poppins', sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Hidden Google Translate Element -->
+    <div id="google_translate_element" style="display: none;"></div>
+
+    <!-- Google Translate Script (Safe initialization) -->
+    <script type="text/javascript">
+      // Prevent multiple initialization attempts
+      let googleTranslateInitialized = false;
+      let translationResetAttempts = 0;
+      
+      function safeGoogleTranslateInit() {
+        if (googleTranslateInitialized) {
+          console.log("⚠️ Google Translate already initialized, skipping");
+          return;
+        }
+        
+        try {
+          if (window.google && window.google.translate) {
+            new google.translate.TranslateElement(
+              { 
+                pageLanguage: 'en', 
+                autoDisplay: false,
+                includedLanguages: 'hi,es,fr,de,it,pt,ru,zh,ja,ko,ar,sw,am,yo,ha,bn,te,mr,ta,ur,gu,kn,ml,or,pa,as,ne,si,my',
+                // Add callback for translation events
+                onTranslateElementLoad: function() {
+                  console.log("✅ Google Translate element loaded");
+                  
+                  // Monitor for English reset requests
+                  const checkForEnglishReset = () => {
+                    const savedLang = localStorage.getItem('preferredLanguage');
+                    if (savedLang === 'en' && document.documentElement.classList.contains('translated-ltr')) {
+                      const select = document.querySelector('.goog-te-combo');
+                      if (select && select.value !== '' && translationResetAttempts < 3) {
+                        console.log("🔄 Auto-resetting to English");
+                        translationResetAttempts++;
+                        select.value = '';
+                        select.dispatchEvent(new Event('change'));
+                        
+                        // If still not reset after 3 attempts, reload page
+                        setTimeout(() => {
+                          if (document.documentElement.classList.contains('translated-ltr')) {
+                            console.log("🔄 Force reload for English reset");
+                            window.location.reload();
+                          }
+                        }, 2000);
+                      }
+                    }
+                  };
+                  
+                  // Check every 2 seconds for English reset needs
+                  setInterval(checkForEnglishReset, 2000);
+                }
+              },
+              'google_translate_element'
+            );
+            googleTranslateInitialized = true;
+            console.log("✅ Google Translate initialized safely");
+            
+            // Reset translation attempts counter
+            translationResetAttempts = 0;
+          }
+        } catch (error) {
+          console.error("❌ Error in Google Translate initialization:", error);
+        }
+      }
+      
+      // Set the global function
+      window.googleTranslateElementInit = safeGoogleTranslateInit;
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
